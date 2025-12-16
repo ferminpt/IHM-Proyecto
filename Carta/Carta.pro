@@ -34,5 +34,3 @@ INCLUDEPATH += $$PWD/lib/include
 
 # Incluir la librería compilada (libnavlib.a)
 LIBS += -L$$PWD/lib -lnavlib
-
-#roman trollaso
