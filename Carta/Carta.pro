@@ -34,3 +34,6 @@ INCLUDEPATH += $$PWD/lib/include
 
 # Incluir la librería compilada (libnavlib.a)
 LIBS += -L$$PWD/lib -lnavlib
+
+# Incluir las cabeceras de la librería
+# Incluir las cabeceras de la librería
