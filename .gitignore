@@ -1,0 +1,51 @@
+# --- Qt Creator / Qt ---
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.qmlproject.user
+*.qmlproject.user.*
+*.qtc_clangd
+CMakeLists.txt.user
+
+# moc / ui / rcc generated (si se generan en el árbol)
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+
+# Build folders (MUY típico en Qt)
+build*/
+*build*/
+debug/
+release/
+bin/
+obj/
+
+# CMake builds (si usas CMake)
+cmake-build-*/
+
+# Qt / make artifacts
+Makefile
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.app
+
+# Qt tools outputs
+*.autosave
+*.user
+*.stash
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
