@@ -13,16 +13,19 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    registrowindow.cpp \
     tool.cpp
 
 HEADERS += \
     login.h \
     mainwindow.h \
+    registrowindow.h \
     tool.h
 
 FORMS += \
     login.ui \
-    mainwindow.ui
+    mainwindow.ui \
+    registrowindow.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
