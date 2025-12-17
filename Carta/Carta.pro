@@ -10,6 +10,7 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    historial.cpp \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
@@ -18,6 +19,7 @@ SOURCES += \
     tool.cpp
 
 HEADERS += \
+    historial.h \
     login.h \
     mainwindow.h \
     problemas.h \
@@ -25,6 +27,7 @@ HEADERS += \
     tool.h
 
 FORMS += \
+    historial.ui \
     login.ui \
     mainwindow.ui \
     problemas.ui \
