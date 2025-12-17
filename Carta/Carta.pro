@@ -13,18 +13,21 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    problemas.cpp \
     registrowindow.cpp \
     tool.cpp
 
 HEADERS += \
     login.h \
     mainwindow.h \
+    problemas.h \
     registrowindow.h \
     tool.h
 
 FORMS += \
     login.ui \
     mainwindow.ui \
+    problemas.ui \
     registrowindow.ui
 
 # Default rules for deployment.
