@@ -16,6 +16,7 @@ SOURCES += \
     mainwindow.cpp \
     problemas.cpp \
     registrowindow.cpp \
+    resolverproblema.cpp \
     tool.cpp
 
 HEADERS += \
@@ -24,6 +25,7 @@ HEADERS += \
     mainwindow.h \
     problemas.h \
     registrowindow.h \
+    resolverproblema.h \
     tool.h
 
 FORMS += \
@@ -31,7 +33,8 @@ FORMS += \
     login.ui \
     mainwindow.ui \
     problemas.ui \
-    registrowindow.ui
+    registrowindow.ui \
+    resolverproblema.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

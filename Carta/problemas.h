@@ -1,22 +1,35 @@
-#ifndef PROBLEMAS_H
-#define PROBLEMAS_H
+#pragma once
 
-#include <QDialog>
+#include <QWidget>
+#include <QVector>
+#include "navtypes.h"
 
-namespace Ui {
-class Problemas;
-}
+namespace Ui { class Problemas; }
 
-class Problemas : public QDialog
+class Problemas : public QWidget
 {
     Q_OBJECT
-
 public:
     explicit Problemas(QWidget *parent = nullptr);
     ~Problemas();
 
+    Problem problemAt(int index) const;   // devuelve copia segura
+
+signals:
+    void requestSolveProblem(int index);  // para que MainWindow abra la ventana de resolver
+
+private slots:
+    void on_btnRandom_clicked();
+    void on_btnList_clicked();
+    void on_btnBack_clicked();
+    void on_lwProblems_itemActivated(QListWidgetItem *item); // doble click o Enter
+
 private:
     Ui::Problemas *ui;
-};
+    QVector<Problem> m_problems;
 
-#endif // PROBLEMAS_H
+    void loadProblems();
+    void fillList();
+    void showHome();
+    void showList();
+};
