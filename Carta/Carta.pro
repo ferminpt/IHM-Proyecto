@@ -4,6 +4,9 @@ QT       += core gui svgwidgets
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
+CONFIG -= c++1z
+QMAKE_CXXFLAGS -= -std=gnu++1z
+QMAKE_CXXFLAGS += -std=c++17
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.

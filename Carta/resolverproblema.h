@@ -13,10 +13,10 @@ class ResolverProblema : public QDialog
     Q_OBJECT
 public:
     explicit ResolverProblema(const Problem &p, QWidget *parent = nullptr);
-    ~ResolverProblema();
+    ~ResolverProblema() override;
 
 signals:
-    void answered(bool correct);   // para sumar hits/faults en MainWindow
+    void answered(bool correct);
 
 private slots:
     void onAnswerToggled();
@@ -24,17 +24,17 @@ private slots:
     void on_btnCancel_clicked();
 
 private:
-    Ui::ResolverProblema *ui;
+    Ui::ResolverProblema *ui = nullptr;
 
     Problem m_problem;
-    QVector<Answer> m_shuffled;   // respuestas barajadas
+    QVector<Answer> m_shuffled;
     QButtonGroup *m_group = nullptr;
 
     bool m_confirmed = false;
     int  m_selectedId = -1;
 
-    void setupUiFromProblem();
     void shuffleAnswers();
-    void applyResultStyles();
+    void setupUiFromProblem();
     int  correctIndex() const;
+    void applyResultStyles();
 };

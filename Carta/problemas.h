@@ -1,35 +1,30 @@
 #pragma once
-
 #include <QWidget>
 #include <QVector>
 #include "navtypes.h"
 
-namespace Ui { class Problemas; }
+class QListWidgetItem;   // <-- IMPORTANTE (evita el error)
+
+namespace Ui { class Form; }
 
 class Problemas : public QWidget
 {
     Q_OBJECT
 public:
-    explicit Problemas(QWidget *parent = nullptr);
+    explicit Problemas(QWidget *parent=nullptr);
     ~Problemas();
 
-    Problem problemAt(int index) const;   // devuelve copia segura
-
 signals:
-    void requestSolveProblem(int index);  // para que MainWindow abra la ventana de resolver
+    void requestSolveProblem(int idx);
 
 private slots:
     void on_btnRandom_clicked();
-    void on_btnList_clicked();
-    void on_btnBack_clicked();
-    void on_lwProblems_itemActivated(QListWidgetItem *item); // doble click o Enter
+    void on_lwProblems_itemActivated(QListWidgetItem *item);
 
 private:
-    Ui::Problemas *ui;
+    Ui::Form *ui;
     QVector<Problem> m_problems;
 
     void loadProblems();
     void fillList();
-    void showHome();
-    void showList();
 };

@@ -7,13 +7,13 @@ namespace Ui {
 class historial;
 }
 
-class historial : public QDialog
+class Historial : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit historial(QWidget *parent = nullptr);
-    ~historial();
+    explicit Historial(QWidget *parent = nullptr);
+    ~Historial();
 
 private:
     Ui::historial *ui;
