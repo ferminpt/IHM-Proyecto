@@ -6,35 +6,49 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1200</width>
+    <height>800</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Carta Náutica</string>
   </property>
   <property name="toolButtonStyle">
    <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QGraphicsView" name="gvMap">
-    <property name="geometry">
-     <rect>
-      <x>0</x>
-      <y>0</y>
-      <width>611</width>
-      <height>411</height>
-     </rect>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="leftMargin">
+     <number>0</number>
     </property>
-   </widget>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QGraphicsView" name="gvMap">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>1</horstretch>
+        <verstretch>1</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
-     <height>25</height>
+     <width>1200</width>
+     <height>22</height>
     </rect>
    </property>
   </widget>
@@ -101,9 +115,17 @@
    <addaction name="actionAvatar"/>
    <addaction name="actionProblems"/>
    <addaction name="actionStats"/>
+   <addaction name="actionHelp"/>
+   <addaction name="separator"/>
    <addaction name="actionLogout"/>
   </widget>
   <widget class="QDockWidget" name="dockProblems">
+   <property name="minimumSize">
+    <size>
+     <width>320</width>
+     <height>200</height>
+    </size>
+   </property>
    <property name="features">
     <set>QDockWidget::DockWidgetFeature::DockWidgetClosable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
    </property>
@@ -116,6 +138,12 @@
    <widget class="Problemas" name="dockWidgetContents"/>
   </widget>
   <widget class="QDockWidget" name="dockStats">
+   <property name="minimumSize">
+    <size>
+     <width>320</width>
+     <height>200</height>
+    </size>
+   </property>
    <property name="allowedAreas">
     <set>Qt::DockWidgetArea::LeftDockWidgetArea</set>
    </property>
@@ -125,32 +153,75 @@
    <widget class="Historial" name="dockWidgetContents_2"/>
   </widget>
   <action name="actionAvatar">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/user.svg</normaloff>:/resources/icons/user.svg</iconset>
+   </property>
    <property name="text">
-    <string>Avatar</string>
+    <string>Login / Registro</string>
+   </property>
+   <property name="toolTip">
+    <string>Iniciar sesión o registrarse</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionStats">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/stats.svg</normaloff>:/resources/icons/stats.svg</iconset>
+   </property>
    <property name="text">
-    <string>Stats</string>
+    <string>Historial</string>
+   </property>
+   <property name="toolTip">
+    <string>Ver historial de sesiones</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionProblems">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/problems.svg</normaloff>:/resources/icons/problems.svg</iconset>
+   </property>
    <property name="text">
-    <string>Problems</string>
+    <string>Problemas</string>
+   </property>
+   <property name="toolTip">
+    <string>Lista de problemas de navegación</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionHelp">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/help.svg</normaloff>:/resources/icons/help.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Ayuda</string>
+   </property>
+   <property name="toolTip">
+    <string>Ayuda de la aplicación</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionLogout">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/logout.svg</normaloff>:/resources/icons/logout.svg</iconset>
+   </property>
    <property name="text">
-    <string>Logout</string>
+    <string>Cerrar sesión</string>
+   </property>
+   <property name="toolTip">
+    <string>Cerrar sesión actual</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
@@ -171,6 +242,8 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

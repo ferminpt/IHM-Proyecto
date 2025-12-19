@@ -5,15 +5,24 @@
 #include "navigation.h"
 #include "navdaoexception.h"
 
+// Login / Registro / Perfil
+#include "login.h"
+#include "registrowindow.h"
+#include "perfilwindow.h"
+
 #include <QAction>
 #include <QCloseEvent>
 #include <QDateTime>
 #include <QGraphicsPixmapItem>
 #include <QMessageBox>
 #include <QMouseEvent>
+#include <QPainter>
+#include <QPainterPath>
 #include <QPen>
+#include <QPixmap>
 #include <QStatusBar>
 #include <QToolBar>
+#include <QWidget>
 
 // ResolverProblema (si existe en tu proyecto)
 #if __has_include("resolverproblema.h")
@@ -38,7 +47,11 @@ MainWindow::MainWindow(QWidget *parent)
     ui->tbNav->setMovable(false);
     ui->tbNav->setFloatable(false);
     ui->tbNav->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    // ui->tbNav->setIconSize(QSize(40,40)); // opcional si quieres forzar tamaño
+    
+    // Insertar espaciador antes del botón logout para que quede abajo
+    QWidget *spacer = new QWidget();
+    spacer->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
+    ui->tbNav->insertWidget(ui->actionLogout, spacer);
 
     // ---------- Map view desde .ui ----------
     view = ui->gvMap;
@@ -142,8 +155,17 @@ void MainWindow::setLoggedIn(User *u)
         ui->dockStats->hide();
         m_hits = 0;
         m_faults = 0;
+        
+        // Restaurar icono por defecto
+        ui->actionAvatar->setIcon(QIcon(":/resources/icons/user.svg"));
+        ui->actionAvatar->setToolTip(tr("Iniciar sesión o registrarse"));
+        
         statusBar()->showMessage("No autenticado: puedes ver la carta, pero no editar.", 2500);
     } else {
+        // Actualizar icono con avatar del usuario si tiene uno
+        updateAvatarIcon();
+        ui->actionAvatar->setToolTip(tr("Perfil de %1").arg(u->nickName()));
+        
         statusBar()->showMessage(QString("Sesión iniciada: %1").arg(u->nickName()), 2500);
     }
 }
@@ -159,6 +181,45 @@ void MainWindow::saveSessionIfNeeded()
     } catch (const NavDAOException &ex) {
         QMessageBox::critical(this, "Error BD", ex.what());
     }
+}
+
+// ====================== Avatar dinámico ======================
+void MainWindow::updateAvatarIcon()
+{
+    if (!m_currentUser) return;
+    
+    const QImage &avatar = m_currentUser->avatar();
+    
+    if (avatar.isNull()) {
+        // Sin avatar personalizado, usar el icono por defecto
+        ui->actionAvatar->setIcon(QIcon(":/resources/icons/user.svg"));
+        return;
+    }
+    
+    // Crear icono circular a partir del avatar del usuario
+    const int size = 48;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+    
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    
+    // Crear máscara circular
+    QPainterPath path;
+    path.addEllipse(0, 0, size, size);
+    painter.setClipPath(path);
+    
+    // Escalar y dibujar el avatar
+    QImage scaled = avatar.scaled(size, size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    
+    // Centrar la imagen si es más grande
+    int x = (size - scaled.width()) / 2;
+    int y = (size - scaled.height()) / 2;
+    painter.drawImage(x, y, scaled);
+    
+    painter.end();
+    
+    ui->actionAvatar->setIcon(QIcon(pixmap));
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
@@ -261,18 +322,80 @@ void MainWindow::on_actionLogout_triggered()
 
 void MainWindow::on_actionAvatar_triggered()
 {
-    // Aquí abriremos tu login.ui / registrowindow.ui.
-    // Como no tengo todavía la “API” exacta de tus clases Login/Registro,
-    // dejo un hook general: cuando login sea OK, llama a onAuthenticated(nick).
+    if (m_loggedIn) {
+        // Usuario ya autenticado -> abrir perfil
+        openProfileDialog();
+    } else {
+        // No autenticado -> abrir login
+        login *loginDlg = new login(this);
+        
+        // Conectar señal de autenticación exitosa
+        connect(loginDlg, &login::authenticated, this, &MainWindow::onAuthenticated);
+        
+        // Conectar señal de solicitud de registro
+        connect(loginDlg, &login::requestRegister, this, [this, loginDlg]() {
+            loginDlg->close();
+            loginDlg->deleteLater();
+            
+            RegistroWindow *regDlg = new RegistroWindow(this);
+            
+            // Conectar señal de registro exitoso
+            connect(regDlg, &RegistroWindow::registered, this, [this](const QString &nick) {
+                onAuthenticated(nick);
+            });
+            
+            // Conectar señal de volver a login
+            connect(regDlg, &RegistroWindow::requestLogin, this, [this, regDlg]() {
+                regDlg->close();
+                regDlg->deleteLater();
+                on_actionAvatar_triggered(); // Volver a abrir login
+            });
+            
+            regDlg->exec();
+        });
+        
+        loginDlg->exec();
+    }
+}
 
-    QMessageBox::information(
-        this,
-        "Login",
-        "Hook listo.\n\n"
-        "Cuando tengas tu ventana login.ui, al autenticar correctamente llama:\n"
-        "MainWindow::onAuthenticated(nick)\n"
-        "o emite una señal authenticated(QString)."
-        );
+void MainWindow::openProfileDialog()
+{
+    if (!m_loggedIn || !m_currentUser) return;
+    
+    PerfilWindow *perfilDlg = new PerfilWindow(m_currentUser, this);
+    
+    connect(perfilDlg, &PerfilWindow::profileUpdated, this, &MainWindow::onProfileUpdated);
+    connect(perfilDlg, &PerfilWindow::accountDeleted, this, &MainWindow::onAccountDeleted);
+    
+    perfilDlg->exec();
+}
+
+void MainWindow::onProfileUpdated()
+{
+    if (m_currentUser) {
+        // Actualizar avatar por si lo cambió
+        updateAvatarIcon();
+        statusBar()->showMessage(QString("Perfil de %1 actualizado.").arg(m_currentUser->nickName()), 2500);
+    }
+}
+
+void MainWindow::onAccountDeleted()
+{
+    // Cuenta eliminada -> cerrar sesión sin guardar (ya no existe)
+    m_currentUser = nullptr;
+    m_loggedIn = false;
+    m_hits = 0;
+    m_faults = 0;
+    
+    // Restaurar icono por defecto
+    ui->actionAvatar->setIcon(QIcon(":/resources/icons/user.svg"));
+    ui->actionAvatar->setToolTip(tr("Iniciar sesión o registrarse"));
+    
+    setToolsEnabled(false);
+    ui->dockProblems->hide();
+    ui->dockStats->hide();
+    
+    statusBar()->showMessage("Cuenta eliminada. Sesión cerrada.", 2500);
 }
 
 // Este slot lo llamará tu ventana de login cuando autentique OK

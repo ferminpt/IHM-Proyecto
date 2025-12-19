@@ -17,6 +17,7 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    perfilwindow.cpp \
     problemas.cpp \
     registrowindow.cpp \
     resolverproblema.cpp \
@@ -26,6 +27,7 @@ HEADERS += \
     historial.h \
     login.h \
     mainwindow.h \
+    perfilwindow.h \
     problemas.h \
     registrowindow.h \
     resolverproblema.h \
@@ -35,6 +37,7 @@ FORMS += \
     historial.ui \
     login.ui \
     mainwindow.ui \
+    perfilwindow.ui \
     problemas.ui \
     registrowindow.ui \
     resolverproblema.ui

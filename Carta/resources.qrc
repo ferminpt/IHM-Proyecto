@@ -2,7 +2,13 @@
     <qresource prefix="/">
         <file>resources/carta_nautica.jpg</file>
         <file>resources/icons/compass_leg.svg</file>
-        <file>resources/icons/ruler.svg</file>
+        <file>resources/icons/ruler2.svg</file>
         <file>resources/icons/transportador.svg</file>
+        <file>resources/icons/user.svg</file>
+        <file>resources/icons/problems.svg</file>
+        <file>resources/icons/stats.svg</file>
+        <file>resources/icons/help.svg</file>
+        <file>resources/icons/logout.svg</file>
+        <file>resources/icons/dice.svg</file>
     </qresource>
 </RCC>

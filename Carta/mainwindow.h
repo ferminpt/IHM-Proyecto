@@ -10,6 +10,11 @@
 #include "tool.h"
 #include "navtypes.h"   // User / Session / Problem / Answer
 
+// Forward declarations
+class login;
+class RegistroWindow;
+class PerfilWindow;
+
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
@@ -44,6 +49,11 @@ private slots:
     // Hook: cuando login externo te notifique
     void onAuthenticated(const QString &nick);
 
+    // Perfil
+    void openProfileDialog();
+    void onProfileUpdated();
+    void onAccountDeleted();
+
 private:
     Ui::MainWindow *ui = nullptr;
 
@@ -73,6 +83,7 @@ private:
     void setLoggedIn(User *u);      // u==nullptr => loggedOut
     void setToolsEnabled(bool en);  // edición sí/no (zoom/pan siempre)
     void saveSessionIfNeeded();     // guarda Session al cerrar sesión o cerrar app
+    void updateAvatarIcon();        // actualiza icono con avatar del usuario
 
     void toggleDockProblems();
     void toggleDockStats();

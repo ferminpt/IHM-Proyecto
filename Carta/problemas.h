@@ -19,7 +19,7 @@ signals:
 
 private slots:
     void on_btnRandom_clicked();
-    void on_lwProblems_itemActivated(QListWidgetItem *item);
+    void onProblemSelected(QListWidgetItem *item);
 
 private:
     Ui::Form *ui;
