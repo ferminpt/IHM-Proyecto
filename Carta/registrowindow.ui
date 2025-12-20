@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>400</height>
+    <height>401</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -20,21 +20,23 @@
       <string>Datos de Registro</string>
      </property>
      <layout class="QFormLayout" name="formLayout">
-      <item row="0" column="0">
-       <widget class="QLabel" name="label_4">
-        <property name="text">
-         <string>Email:</string>
-        </property>
-       </widget>
-      </item>
+      <property name="horizontalSpacing">
+       <number>8</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>17</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="lineEditEmail">
+       <widget class="QLineEdit" name="lineEditUsuario">
         <property name="placeholderText">
-         <string>ejemplo@correo.com</string>
+         <string>6-15 caracteres</string>
         </property>
        </widget>
       </item>
-      <item row="1" column="0">
+      <item row="0" column="0">
        <widget class="QLabel" name="label">
         <property name="text">
          <string>Usuario:</string>
@@ -42,16 +44,16 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QLineEdit" name="lineEditUsuario">
+       <widget class="QLineEdit" name="lineEditEmail">
         <property name="placeholderText">
-         <string>6-15 caracteres (letras, números, _)</string>
+         <string>ejemplo@correo.com</string>
         </property>
        </widget>
       </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="label_2">
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_4">
         <property name="text">
-         <string>Contraseña:</string>
+         <string>Email:</string>
         </property>
        </widget>
       </item>
@@ -61,14 +63,14 @@
          <enum>QLineEdit::EchoMode::Password</enum>
         </property>
         <property name="placeholderText">
-         <string>8-20 caracteres, mayús, minús, número, especial</string>
+         <string>8-20 caracteres, May, min, num, especial</string>
         </property>
        </widget>
       </item>
-      <item row="3" column="0">
-       <widget class="QLabel" name="label_7">
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_2">
         <property name="text">
-         <string>Confirmar:</string>
+         <string>Contraseña:</string>
         </property>
        </widget>
       </item>
@@ -82,10 +84,10 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="0">
-       <widget class="QLabel" name="label_3">
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_7">
         <property name="text">
-         <string>Fecha Nacimiento:</string>
+         <string>Confirmar:</string>
         </property>
        </widget>
       </item>
@@ -93,6 +95,13 @@
        <widget class="QDateEdit" name="dateEditNacimiento">
         <property name="calendarPopup">
          <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_3">
+        <property name="text">
+         <string>Fecha Nacimiento:</string>
         </property>
        </widget>
       </item>
@@ -105,6 +114,12 @@
       </item>
       <item row="5" column="1">
        <layout class="QHBoxLayout" name="horizontalLayout_3">
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <property name="sizeConstraint">
+         <enum>QLayout::SizeConstraint::SetFixedSize</enum>
+        </property>
         <item>
          <widget class="QLabel" name="lblAvatarPreview">
           <property name="minimumSize">
@@ -200,6 +215,11 @@
     <layout class="QHBoxLayout" name="horizontalLayout_2">
      <item>
       <widget class="QLabel" name="label_6">
+       <property name="font">
+        <font>
+         <underline>true</underline>
+        </font>
+       </property>
        <property name="text">
         <string>¿Ya tienes cuenta?</string>
        </property>
