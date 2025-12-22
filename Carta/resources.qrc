@@ -1,0 +1,35 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/carta_nautica.jpg</file>
+        <file>resources/icons/compass_leg.svg</file>
+        <file>resources/icons/ruler2.svg</file>
+        <file>resources/icons/transportador.svg</file>
+        <file>resources/icons/ruler_icon.svg</file>
+        <file>resources/icons/compass_icon.svg</file>
+        <file>resources/icons/protractor_icon.svg</file>
+        <file>resources/icons/user.svg</file>
+        <file>resources/icons/problems.svg</file>
+        <file>resources/icons/stats.svg</file>
+        <file>resources/icons/help.svg</file>
+        <file>resources/icons/logout.svg</file>
+        <file>resources/icons/dice.svg</file>
+        <file>resources/icons/zoom_in.svg</file>
+        <file>resources/icons/zoom_out.svg</file>
+        <file>resources/icons/line.svg</file>
+        <file>resources/icons/pencil.svg</file>
+        <file>resources/icons/color.svg</file>
+        <file>resources/icons/width.svg</file>
+        <file>resources/icons/point.svg</file>
+        <file>resources/icons/cursor.svg</file>
+        <file>resources/icons/edit.svg</file>
+        <file>resources/icons/arc.svg</file>
+        <file>resources/icons/text.svg</file>
+        <file>resources/icons/eraser.svg</file>
+        <file>resources/icons/clear.svg</file>
+        <file>resources/icons/undo.svg</file>
+        <file>resources/icons/redo.svg</file>
+        <file>resources/icons/scale.svg</file>
+        <file>resources/icons/compass_tool.svg</file>
+        <file>resources/icons/projection.svg</file>
+    </qresource>
+</RCC>

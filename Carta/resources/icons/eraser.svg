@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Goma de borrar clásica inclinada -->
+  <path d="M7 21L3.5 17.5a2 2 0 0 1 0-2.83L14.17 4a2 2 0 0 1 2.83 0l3 3a2 2 0 0 1 0 2.83L9.33 20.5a2 2 0 0 1-2.83 0L7 21z"/>
+  <!-- Línea divisoria entre parte rosa y azul -->
+  <path d="M11 11L6 16"/>
+  <!-- Base -->
+  <path d="M2 21h20"/>
+</svg>

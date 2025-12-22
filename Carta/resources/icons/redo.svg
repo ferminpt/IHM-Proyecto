@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#00bcd4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Flecha curva hacia la derecha (rehacer) -->
+  <path d="M20 7H10a5 5 0 0 0-5 5 5 5 0 0 0 5 5h5"/>
+  <polyline points="17 4 20 7 17 10"/>
+</svg>

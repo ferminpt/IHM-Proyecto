@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <!-- Compás náutico con dos patas articuladas -->
+  
+  <!-- Cabeza/pivote del compás -->
+  <circle cx="100" cy="20" r="15" fill="#666" stroke="#333" stroke-width="2"/>
+  <circle cx="100" cy="20" r="8" fill="#888"/>
+  
+  <!-- Tornillo de ajuste superior -->
+  <rect x="92" y="30" width="16" height="12" rx="2" fill="#555" stroke="#333" stroke-width="1"/>
+  <line x1="96" y1="36" x2="104" y2="36" stroke="#333" stroke-width="2"/>
+  
+  <!-- Pata izquierda (punta fija) -->
+  <g id="left-leg">
+    <path d="M 100 35 L 60 250" stroke="#444" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 100 35 L 60 250" stroke="#666" stroke-width="6" stroke-linecap="round"/>
+    <!-- Punta metálica -->
+    <polygon points="60,250 55,295 65,295" fill="#333" stroke="#222" stroke-width="1"/>
+    <line x1="60" y1="270" x2="60" y2="295" stroke="#555" stroke-width="2"/>
+  </g>
+  
+  <!-- Pata derecha (punta de dibujo) -->
+  <g id="right-leg">
+    <path d="M 100 35 L 140 250" stroke="#444" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 100 35 L 140 250" stroke="#666" stroke-width="6" stroke-linecap="round"/>
+    <!-- Portaminas/grafito -->
+    <rect x="134" y="248" width="12" height="35" rx="2" fill="#222" stroke="#111" stroke-width="1"/>
+    <polygon points="140,283 136,298 144,298" fill="#333"/>
+    <line x1="140" y1="290" x2="140" y2="298" stroke="#666" stroke-width="1"/>
+  </g>
+  
+  <!-- Articulación central -->
+  <circle cx="100" cy="35" r="6" fill="#777" stroke="#444" stroke-width="2"/>
+  
+  <!-- Rueda de ajuste -->
+  <ellipse cx="100" cy="80" rx="10" ry="6" fill="#555" stroke="#333" stroke-width="1"/>
+  <line x1="90" y1="80" x2="110" y2="80" stroke="#333" stroke-width="1"/>
+</svg>
